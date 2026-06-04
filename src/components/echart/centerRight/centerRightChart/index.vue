@@ -11,12 +11,12 @@ export default {
     return {
       cdata: {
         indicatorData: [
-          { name: "data1", max: 300 },
-          { name: "data2", max: 250 },
-          { name: "data3", max: 300 },
-          { name: "data4", max: 5},
-          { name: "data5", max: 200 },
-          { name: "data6", max: 100 }
+          { name: "良品率", max: 300 },
+          { name: "总产量", max: 250 },
+          { name: "合格率", max: 300 },
+          { name: "稳定性", max: 5},
+          { name: "生产效率", max: 200 },
+          { name: "优化率", max: 100 }
         ],
         dataBJ: [
           [94, 69, 114, 2.08, 73, 39, 22],

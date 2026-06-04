@@ -123,7 +123,7 @@ export default {
             itemGap: 15,
             itemWidth: 12,
             itemHeight: 12,
-            data: ['平均指标', '我的指标'],
+            data: ['良品', '次品'],
             textStyle: {
               color: '#fff',
               fontSize: 14
@@ -163,19 +163,19 @@ export default {
             },
             indicator: [
               {
-                name: '服务态度',
+                name: 'X轴振动',
                 max: newData.maxData
               },
               {
-                name: '产品质量',
+                name: 'Z轴振动',
                 max: 10
               },
               {
-                name: '任务效率',
+                name: '噪声值',
                 max: 12
               },
               {
-                name: '售后保障',
+                name: '总误差值',
                 max: 3.5
               }
             ]
@@ -198,7 +198,7 @@ export default {
           },
           // 下方Y轴
           yAxis: {
-            name: '工单',
+            name: '质量值',
             nameLocation: 'end',
             nameGap: 24,
             nameTextStyle: {
@@ -233,10 +233,10 @@ export default {
               data: [
                 {
                   value: newData.radarDataAvg[6],
-                  name: '平均指标',
+                  name: '良品',
                   itemStyle: {
                     normal: {
-                      color: '#f8d351'
+                      color: '#4CAF50' // 绿色表示良品
                     }
                   },
                   lineStyle: {
@@ -246,21 +246,21 @@ export default {
                   },
                   areaStyle: {
                     normal: {
-                      color: '#f8d351',
+                      color: '#4CAF50',
                       shadowBlur: 25,
-                      shadowColor: 'rgba(248,211,81,.3)',
+                      shadowColor: 'rgba(76,175,80,.3)',
                       shadowOffsetX: 0,
                       shadowOffsetY: -10,
-                      opacity: 1
+                      opacity: 0.6
                     }
                   }
                 },
                 {
                   value: newData.radarData[6],
-                  name: '我的指标',
+                  name: '次品',
                   itemStyle: {
                     normal: {
-                      color: '#43dfa2'
+                      color: '#FFC107' // 黄色表示次品
                     }
                   },
                   lineStyle: {
@@ -270,9 +270,9 @@ export default {
                   },
                   areaStyle: {
                     normal: {
-                      color: this.colorList.linearGtoB,
+                      color: '#FFC107',
                       shadowBlur: 15,
-                      shadowColor: 'rgba(0,0,0,.2)',
+                      shadowColor: 'rgba(255,193,7,.3)',
                       shadowOffsetX: 0,
                       shadowOffsetY: 5,
                       opacity: 0.8

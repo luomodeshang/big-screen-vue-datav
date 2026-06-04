@@ -11,44 +11,58 @@ export default {
     return {
       cdata: [
         {
-          // 名字需要与 “common/map/fujian.js” 地图数据文件里面定义的一一对应，不能是 “福州” 或者 “闽” 之类的缩写
-          name: '福州市',
-          value: 10,
-          elseData:{
-            // 这里放置地图 tooltip 里想显示的数据
-          }
+          name: '设备A',
+          value: 95,
+          status: 'excellent',
+          description: '运行状态优秀'
         },
         {
-          name: '厦门市',
-          value: 9,
+          name: '设备B',
+          value: 87,
+          status: 'good',
+          description: '运行状态良好'
         },
         {
-          name: '漳州市',
+          name: '设备C',
+          value: 78,
+          status: 'good',
+          description: '运行状态良好'
+        },
+        {
+          name: '设备D',
+          value: 65,
+          status: 'warning',
+          description: '需要关注'
+        },
+        {
+          name: '设备E',
+          value: 52,
+          status: 'warning',
+          description: '需要关注'
+        },
+        {
+          name: '设备F',
+          value: 38,
+          status: 'error',
+          description: '需要维护'
+        },
+        {
+          name: '设备G',
+          value: 25,
+          status: 'error',
+          description: '需要维护'
+        },
+        {
+          name: '设备H',
+          value: 15,
+          status: 'error',
+          description: '需要维护'
+        },
+        {
+          name: '设备I',
           value: 8,
-        },
-        {
-          name: '泉州市',
-          value: 7,
-        },
-        {
-          name: '三明市',
-          value: 6,
-        },
-        {
-          name: '莆田市',
-          value: 5,
-        },
-        {
-          name: '南平市',
-          value: 4,
-        },
-        {
-          name: '龙岩市',
-          value: 3,
-        },
-        {
-          name: '宁德市',
-          value: 2,
+          status: 'error',
+          description: '需要维护'
         }
       ]
     }

@@ -1,6 +1,14 @@
 <template>
   <div>
-    <Chart :cdata="cdata" />
+    <div v-if="loading" class="loading-container">
+      <div class="loading-spinner"></div>
+      <span class="loading-text">数据加载中...</span>
+    </div>
+    <div v-else-if="error" class="error-container">
+      <span class="error-text">数据加载失败</span>
+      <button @click="loadData" class="retry-btn">重试</button>
+    </div>
+    <Chart v-else :cdata="cdata" />
   </div>
 </template>
 
@@ -9,112 +17,12 @@ import Chart from './chart.vue'
 export default {
   data () {
     return {
+      loading: true,
+      error: false,
       cdata: {
-        category: [
-          "市区",
-          "万州",
-          "江北",
-          "南岸",
-          "北碚",
-          "綦南",
-          "长寿",
-          "永川",
-          "璧山",
-          "江津",
-          "城口",
-          "大足",
-          "垫江",
-          "丰都",
-          "奉节",
-          "合川",
-          "江津区",
-          "开州",
-          "南川",
-          "彭水",
-          "黔江",
-          "石柱",
-          "铜梁",
-          "潼南",
-          "巫山",
-          "巫溪",
-          "武隆",
-          "秀山",
-          "酉阳",
-          "云阳",
-          "忠县",
-          "川东",
-          "检修"
-        ],
-        lineData: [
-          18092,
-          20728,
-          24045,
-          28348,
-          32808,
-          36097,
-          39867,
-          44715,
-          48444,
-          50415,
-          56061,
-          62677,
-          59521,
-          67560,
-          18092,
-          20728,
-          24045,
-          28348,
-          32808,
-          36097,
-          39867,
-          44715,
-          48444,
-          50415,
-          36097,
-          39867,
-          44715,
-          48444,
-          50415,
-          50061,
-          32677,
-          49521,
-          32808
-        ],
-        barData: [
-          4600,
-          5000,
-          5500,
-          6500,
-          7500,
-          8500,
-          9900,
-          12500,
-          14000,
-          21500,
-          23200,
-          24450,
-          25250,
-          33300,
-          4600,
-          5000,
-          5500,
-          6500,
-          7500,
-          8500,
-          9900,
-          22500,
-          14000,
-          21500,
-          8500,
-          9900,
-          12500,
-          14000,
-          21500,
-          23200,
-          24450,
-          25250,
-          7500
-        ],
+        category: [],
+        lineData: [],
+        barData: [],
         rateData: []
       }
     };
@@ -123,14 +31,52 @@ export default {
     Chart,
   },
   mounted () {
-    this.setData();
+    this.loadData();
   },
   methods: {
-    // 根据自己的业务情况修改
+    async loadData() {
+      try {
+        this.loading = true;
+        this.error = false;
+        
+        const response = await fetch('http://localhost:5000/api/production_daily');
+        const data = await response.json();
+        
+        this.cdata.category = data.map(item => item.date);
+        this.cdata.lineData = data.map(item => item.total_production);
+        this.cdata.barData = data.map(item => item.quality_products);
+        this.cdata.rateData = data.map(item => item.quality_rate);
+        
+        this.loading = false;
+      } catch (error) {
+        console.error('数据加载失败:', error);
+        this.error = true;
+        this.loading = false;
+      }
+    },
+    // 保留原有方法作为备用
     setData () {
-      for (let i = 0; i < this.cdata.barData.length -1; i++) {
-        let rate = this.cdata.barData[i] / this.cdata.lineData[i];
-        this.cdata.rateData.push(rate.toFixed(2));
+      // 生成最近30天的日期数据
+      const today = new Date();
+      for (let i = 29; i >= 0; i--) {
+        const date = new Date(today);
+        date.setDate(date.getDate() - i);
+        const month = date.getMonth() + 1;
+        const day = date.getDate();
+        this.cdata.category.push(`${month}/${day}`);
+        
+        // 生成产量数据（总产量）
+        const totalProduction = 12000 + Math.floor(Math.random() * 3000) - 1000;
+        this.cdata.lineData.push(totalProduction);
+        
+        // 生成良品量数据（良品量）
+        const qualityRate = 0.92 + Math.random() * 0.08; // 92%-100%良品率
+        const qualityProducts = Math.floor(totalProduction * qualityRate);
+        this.cdata.barData.push(qualityProducts);
+        
+        // 计算良品率
+        const rate = (qualityProducts / totalProduction * 100).toFixed(1);
+        this.cdata.rateData.push(parseFloat(rate));
       }
     },
   }
@@ -138,4 +84,52 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  .loading-spinner {
+    width: 30px;
+    height: 30px;
+    border: 3px solid #333;
+    border-top: 3px solid #00bcd4;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 10px;
+  }
+  .loading-text {
+    font-size: 14px;
+    color: #888;
+  }
+}
+.error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  .error-text {
+    font-size: 14px;
+    color: #ff6b6b;
+    margin-bottom: 10px;
+  }
+  .retry-btn {
+    background: #ff6b6b;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    &:hover {
+      background: #ff5252;
+    }
+  }
+}
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
 </style>

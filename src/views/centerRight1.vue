@@ -6,7 +6,7 @@
           <icon name="chart-line" class="text-icon"></icon>
         </span>
         <div class="d-flex">
-          <span class="fs-xl text mx-2">任务完成排行榜</span>
+          <span class="fs-xl text mx-2">设备效率排行榜</span>
         </div>
       </div>
       <div class="d-flex jc-center body-box">
@@ -21,18 +21,18 @@ export default {
   data() {
     return {
       config: {
-        header: ['组件', '分支', '覆盖率'],
+        header: ['设备编号', '生产线', '效率'],
         data: [
-          ['组件1', 'dev-1', "<span  class='colorGrass'>↑75%</span>"],
-          ['组件2', 'dev-2', "<span  class='colorRed'>↓33%</span>"],
-          ['组件3', 'dev-3', "<span  class='colorGrass'>↑100%</span>"],
-          ['组件4', 'rea-1', "<span  class='colorGrass'>↑94%</span>"],
-          ['组件5', 'rea-2', "<span  class='colorGrass'>↑95%</span>"],
-          ['组件6', 'fix-2', "<span  class='colorGrass'>↑63%</span>"],
-          ['组件7', 'fix-4', "<span  class='colorGrass'>↑84%</span>"],
-          ['组件8', 'fix-7', "<span  class='colorRed'>↓46%</span>"],
-          ['组件9', 'dev-2', "<span  class='colorRed'>↓13%</span>"],
-          ['组件10', 'dev-9', "<span  class='colorGrass'>↑76%</span>"]
+          ['设备001', 'A线', "<span  class='colorGrass'>↑95%</span>"],
+          ['设备002', 'B线', "<span  class='colorRed'>↓78%</span>"],
+          ['设备003', 'C线', "<span  class='colorGrass'>↑98%</span>"],
+          ['设备004', 'A线', "<span  class='colorGrass'>↑92%</span>"],
+          ['设备005', 'D线', "<span  class='colorGrass'>↑89%</span>"],
+          ['设备006', 'B线', "<span  class='colorGrass'>↑85%</span>"],
+          ['设备007', 'C线', "<span  class='colorGrass'>↑91%</span>"],
+          ['设备008', 'D线', "<span  class='colorRed'>↓82%</span>"],
+          ['设备009', 'A线', "<span  class='colorRed'>↓76%</span>"],
+          ['设备010', 'B线', "<span  class='colorGrass'>↑88%</span>"]
         ],
         rowNum: 7, //表格行数
         headerHeight: 35,

@@ -5,7 +5,7 @@
         <span>
           <icon name="align-left" class="text-icon"></icon>
         </span>
-        <span class="fs-xl text mx-2">产品销售渠道分析</span>
+        <span class="fs-xl text mx-2">生产质量分析</span>
       </div>
       <div class="d-flex ai-center flex-column body-box">
         <dv-capsule-chart class="dv-cap-chart" :config="config" />
@@ -24,23 +24,23 @@ export default {
       config: {
         data: [
           {
-            name: '南阳',
-            value: 167
+            name: '良品率',
+            value: 95
           },
           {
-            name: '周口',
-            value: 67
+            name: '次品率',
+            value: 5
           },
           {
-            name: '漯河',
-            value: 123
+            name: '返工率',
+            value: 3
           },
           {
-            name: '郑州',
-            value: 55
+            name: '报废率',
+            value: 2
           },
           {
-            name: '西峡',
+            name: '合格率',
             value: 98
           }
         ]
